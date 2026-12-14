@@ -2,22 +2,26 @@
 
 int main(void)
 {
-    float ylimit;
-    double g = 9.8;
-    double y = 0.0;
-    double v = 0.0;
-    double t;
-    scanf("%f", &ylimit);
-    if (ylimit <= 0)
-    {
+    double distance_limit;
+    const double gravity = 3.71;
+    double distance = 0.0;
+    double velocity = 0.0;
+    double time;
+
+    if (scanf("%lf", &distance_limit) != 1) {
+        return 1;
+    }
+
+    if (distance_limit < 0.0) {
         printf("NG");
         return 0;
     }
-    for (t = 0.0; y < ylimit; t += 0.1)
-    {
-        v = g * t;
-        y = g * t * t / 2;
+
+    for (time = 0.0; distance < distance_limit; time += 0.1) {
+        velocity = gravity * time;
+        distance = gravity * time * time / 2.0;
     }
-    printf("%.1f", v);
+
+    printf("%.3f", velocity);
     return 0;
 }
